@@ -4,7 +4,7 @@ tmp/
 sstate-cache/
 downloads/
 cache/
-..wic
+*.wic
 *.wic.*
 *.rootfs.*
 *.ext4
@@ -21,8 +21,8 @@ bblayers.conf
 *.pem
 *.key
 id_rsa*
-id_ed25519
+id_ed25519*
 
-# python artifacts
+# Python artifacts
 __pycache__/
-.)py[cod]
+*.py[cod]
