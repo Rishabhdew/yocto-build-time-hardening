@@ -1,0 +1,28 @@
+# Yocto build outputs and caches
+build/
+tmp/
+sstate-cache/
+downloads/
+cache/
+..wic
+*.wic.*
+*.rootfs.*
+*.ext4
+*.tar.bz2
+*.tar.gz
+*.log
+
+# Local configuration and credentials
+conf/local.conf
+conf/bblayers.conf
+local.conf
+bblayers.conf
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519
+
+# python artifacts
+__pycache__/
+.)py[cod]
