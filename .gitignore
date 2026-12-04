@@ -23,6 +23,12 @@ bblayers.conf
 id_rsa*
 id_ed25519*
 
+# Generated ELF analysis outputs (commit curated results deliberately)
+elf_security_report*.csv
+full-elf-results.csv
+results.csv
+final-security-summary.txt
+
 # Python artifacts
 __pycache__/
 *.py[cod]
