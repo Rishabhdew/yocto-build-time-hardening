@@ -2,7 +2,7 @@
 
 ## 1. Configure a local root password
 
-The research image disables `debug-tweaks`. The original project recipe contained a lab root-password hash; that value has intentionally been removed from the published version. Supply a newly generated hash through the local build configuration instead.
+The research image disables `debug-tweaks`. The original project recipe contained a lab root-password hash; that value has intentionally been removed from the published source. Supply a newly generated hash through the local build configuration instead.
 
 Generate a SHA-512-crypt hash on the build host, for example:
 
@@ -13,10 +13,10 @@ openssl passwd -6
 Enter the new hash in the untracked Yocto build file `build/conf/local.conf`:
 
 ```bitbake
-EXTRA_USERS_PARAMS:append = " usermod -p '<SHA-512-CRYPT-HASH>' root;"
+EXTRA_USERS_PARAMS:pn-core-image-minimal-hardened = "usermod -p '<SHA-512-CRYPT-HASH>' root;"
 ```
 
-Replace the placeholder with the newly generated hash. Never commit `build/conf/local.conf`, the generated hash, or the corresponding plaintext password. Protect the VM and rotate any lab password whose hash was previously embedded in a shared source archive.
+This scopes the lab credential to the hardened image recipe rather than applying it globally to every image built from this configuration. Replace the placeholder with the newly generated hash. Never commit `build/conf/local.conf`, the generated hash, or the corresponding plaintext password. Protect the VM and rotate any lab password whose hash was previously embedded in a shared source archive.
 
 ## 2. Build the image
 
