@@ -2,6 +2,13 @@
 
 This repository contains the project-specific Yocto Scarthgap hardening layer and ELF image-analysis utility prepared for the research study.
 
+## Source code locations
+
+- [Custom Yocto hardening layer (`meta-hardening/`)](meta-hardening/)
+- [ELF Security Analysis Tool (`elf-security-analyzer/`)](elf-security-analyzer/)
+
+The source repository URL is `https://github.com/Rishabhdew/yocto-build-time-hardening`. The repository is being held private during source validation; make it public before citing these links as public research artifacts.
+
 ## Project components
 
 - **meta-hardening** — Yocto layer with the hardened image recipe, account and password-aging configuration, kernel/network settings, core-dump restrictions, targeted Shadow SUID changes, and runtime/boot-registered integrity checking.
