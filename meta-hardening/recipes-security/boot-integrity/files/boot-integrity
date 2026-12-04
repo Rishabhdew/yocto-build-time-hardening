@@ -1,0 +1,13 @@
+#!/bin/sh
+
+echo "======================================"
+echo " Running Boot-Time Integrity Check"
+echo "======================================"
+
+if command -v integrity-check >/dev/null 2>&1; then
+    integrity-check
+else
+    echo "[ERROR] integrity-check not found!"
+fi
+
+exit 0
