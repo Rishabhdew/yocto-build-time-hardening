@@ -9,7 +9,7 @@ import sys
 ROOTFS = sys.argv[1] if len(sys.argv) > 1 else None
 
 if not ROOTFS or not os.path.isdir(ROOTFS):
-    print("Usage: python3 elf_security_analysis_v2.py <rootfs-path>")
+    print("Usage: python3 elf_security_analysis.py <rootfs-path>")
     sys.exit(1)
 
 
@@ -203,7 +203,7 @@ print(
     f"PIE executables     : {len(pie_exec)}/{len(executables)}"
 )
 print(
-    f"Non-PIE executables : {len(nonpie_execi}/{len(executables)}"
+    f"Non-PIE executables : {len(nonpie_exec)}/{len(executables)}"
 )
 print(
     f"PIE/all ELF         : {len(pie_exec)}/{total}"
