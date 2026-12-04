@@ -7,7 +7,7 @@ This repository contains the project-specific Yocto Scarthgap hardening layer an
 - [Custom Yocto hardening layer (`meta-hardening/`)](meta-hardening/)
 - [ELF Security Analysis Tool (`elf-security-analyzer/`)](elf-security-analyzer/)
 
-The source repository URL is `https://github.com/Rishabhdew/yocto-build-time-hardening`. The repository is being held private during source validation; make it public before citing these links as public research artifacts.
+The repository is publicly accessible at [github.com/Rishabhdew/yocto-build-time-hardening](https://github.com/Rishabhdew/yocto-build-time-hardening). The two research artifacts are linked above.
 
 ## Project components
 
