@@ -133,27 +133,27 @@ The source archive included older prototype scripts with hard-coded paths, early
 
 The repository includes scripts for the requested validation steps:
 
-- \`scripts/qemu-integrity-acceptance.sh\`: run as root inside a disposable QEMU guest after the manifest exists. It backs up \`/etc/group\`, checks direct tamper detection and init-wrapper status propagation, and restores the file on exit.
-- \`scripts/check-root-auth.sh\`: run as root inside the rebuilt hardened guest. It reports the root password state, hash scheme and encoded rounds without printing the hash.
-- \`scripts/disassemble-canary-exceptions.sh\`: run on the Yocto build host against the extracted hardened root filesystem. It collects headers, symbols, sections and disassembly for the four binaries named in the paper.
-- \`scripts/analyze_qemu_runs.py\`: analyze the raw observations after the new ten-run experiment. It requires SciPy and exactly ten numbered runs per image.
+- `scripts/qemu-integrity-acceptance.sh`: run as root inside a disposable QEMU guest after the manifest exists. It backs up `/etc/group`, checks direct tamper detection and init-wrapper status propagation, and restores the file on exit.
+- `scripts/check-root-auth.sh`: run as root inside the rebuilt hardened guest. It reports the root password state, hash scheme and encoded rounds without printing the hash.
+- `scripts/disassemble-canary-exceptions.sh`: run on the Yocto build host against the extracted hardened root filesystem. It collects headers, symbols, sections and disassembly for the four binaries named in the paper.
+- `scripts/analyze_qemu_runs.py`: analyze the raw observations after the new ten-run experiment. It requires SciPy and exactly ten numbered runs per image.
 
-For the integrity test, the script must be executed inside the guest. When the guest cannot access GitHub, paste the script into the guest or use the manual commands in Sections 4 and 5 above. Do not run the guest script against the host's \`/etc/group\`.
+For the integrity test, the script must be executed inside the guest. When the guest cannot access GitHub, paste the script into the guest or use the manual commands in Sections 4 and 5 above. Do not run the guest script against the host's `/etc/group`.
 
 For the four disassembly targets, locate the active hardened rootfs on the build host and run:
 
-\`\`\`bash
+```bash
 find tmp/work -type d -path '*/core-image-minimal-hardened/*/rootfs' -print
 sh scripts/disassemble-canary-exceptions.sh /absolute/path/to/hardened/rootfs
-\`\`\`
+```
 
-Use an AArch64-capable \`objdump\` (for example, the Yocto cross-binutils \`aarch64-poky-linux-objdump\`). Review the generated \`canary-exception-review/summary.txt\` and each \`.disassembly.txt\` file before assigning a reason to an exception.
+Use an AArch64-capable `objdump` (for example, the Yocto cross-binutils `aarch64-poky-linux-objdump`). Review the generated `canary-exception-review/summary.txt` and each `.disassembly.txt` file before assigning a reason to an exception.
 
-For the new resource experiment, rebuild the hardened image after applying the 100000-round root-password configuration. Repeat the same ten-run procedure and alternate baseline/hardened run order. Record every raw observation in \`docs/performance-runs-template.csv\`, then run:
+For the new resource experiment, rebuild the hardened image after applying the 100000-round root-password configuration. Repeat the same ten-run procedure and alternate baseline/hardened run order. Record every raw observation in `docs/performance-runs-template.csv`, then run:
 
-\`\`\`bash
+```bash
 python3 -m pip install scipy
 python3 scripts/analyze_qemu_runs.py docs/performance-runs-template.csv
-\`\`\`
+```
 
 Do not reuse the old 5000-round hardened measurements as if they came from the new image. Preserve the exact raw observations and the analysis output as experiment evidence.
