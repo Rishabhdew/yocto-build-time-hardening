@@ -24,7 +24,7 @@ The image target is `core-image-minimal-hardened`.
 - `integrity-check` and `boot-integrity`: a SHA-256 file checker and SysV init registration.
 - `core-image-minimal-hardened.bb`: image composition and final rootfs account adjustments.
 
-Root credentials must be supplied through the local build configuration. Do not add password hashes to this layer or commit `conf/local.conf`.
+Root credentials must be supplied through the local build configuration. Do not add password hashes to this layer or commit `conf/local.conf`. The hardened image recipe sets the existing root account's password-aging fields to minimum 1 day, maximum 90 days, and warning 7 days; `login.defs` configures SHA-512crypt rounds to 100000 for applicable Shadow paths.
 
 ## License
 
