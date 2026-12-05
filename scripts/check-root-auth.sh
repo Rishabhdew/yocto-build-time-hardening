@@ -28,7 +28,7 @@ $1 == "root" {
     } else {
         print "root_password_state=unlocked_hash_present"
     }
-    n = split(hash, parts, /\\$/)
+    split(hash, parts, /\$/)
     if (parts[2] == "6") {
         print "hash_scheme=SHA-512crypt"
         if (parts[3] ~ /^rounds=/) {
@@ -56,5 +56,5 @@ echo "=== login.defs SHA-crypt settings ==="
 grep -E '^[[:space:]]*SHA_CRYPT_(MIN|MAX)_ROUNDS' /etc/login.defs 2>/dev/null || true
 
 echo
-echo "Expected research configuration: SHA-512crypt rounds=100000; root min age=1 day, max age=90 days, warning=7 days."
+echo "Expected research configuration: SHA-512crypt rounds=100000; root min age=1 day, max age=90 days, warning age=7 days."
 echo "Do not copy /etc/shadow or disclose the password/hash in shared logs."
