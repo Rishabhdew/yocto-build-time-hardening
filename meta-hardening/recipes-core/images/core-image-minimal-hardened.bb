@@ -40,6 +40,22 @@ harden_rootfs_accounts() {
 }
 
 ROOTFS_POSTPROCESS_COMMAND += "harden_rootfs_accounts; "
+# Apply password-aging values to the existing root entry as well as to
+# defaults used when accounts are created. The root password hash itself
+# is supplied only through the untracked, image-specific local.conf.
+set_root_password_aging() {
+    shadow_file="${IMAGE_ROOTFS}${sysconfdir}/shadow"
+    if [ -f "$shadow_file" ]; then
+        tmp_file="${shadow_file}.aging-tmp"
+        awk -F: 'BEGIN { OFS = ":" } $1 == "root" { $4 = 1; $5 = 90; $6 = 7 } { print }' \
+            "$shadow_file" > "$tmp_file"
+        cat "$tmp_file" > "$shadow_file"
+        rm -f "$tmp_file"
+    fi
+}
+
+ROOTFS_POSTPROCESS_COMMAND += "set_root_password_aging; "
+
 
 # Root credentials are supplied by the local build configuration, not this public layer.
 inherit extrausers
