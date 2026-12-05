@@ -44,6 +44,16 @@ python3 elf-security-analyzer/scripts/summarize_by_elf_class.py elf_security_rep
 
 The analyzer requires Python 3, `file`, and GNU binutils (`readelf`, `objdump`). It writes an object-level CSV in the current directory.
 
+
+## Validation helpers
+
+- `scripts/qemu-integrity-acceptance.sh` — guest-side tamper, restore, and init-wrapper status test. Run only inside a disposable QEMU guest as root.
+- `scripts/check-root-auth.sh` — guest-side check of root password state, SHA-512crypt rounds, and password-aging settings without printing the hash.
+- `scripts/disassemble-canary-exceptions.sh` — host-side AArch64 ELF metadata and disassembly collection for the four reported canary exceptions.
+- `scripts/analyze_qemu_runs.py` — Welch analysis of raw ten-run baseline/hardened measurements; requires SciPy.
+
+See [QEMU and validation instructions](docs/build-and-analysis.md), [console-login record](docs/console-login-test-record.md), and the [raw measurement template](docs/performance-runs-template.csv). These scripts support validation; their expected outcomes are not represented as measured results until executed against the rebuilt images.
+
 ## Important interpretation notes
 
 - PIE is reported for executable files; shared objects are marked not applicable.
