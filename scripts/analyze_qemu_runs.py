@@ -9,6 +9,7 @@ for each image. This script requires scipy.
 import argparse
 import csv
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -46,8 +47,8 @@ def load_data(path: Path):
                     raise ValueError(f"Line {line}: non-finite value for {metric}")
                 data[image][metric].append(value)
     for image in data:
-        if len(seen[image]) != 10:
-            raise ValueError(f"Expected exactly 10 {image} runs; found {len(seen[image])}")
+        if seen[image] != set(range(1, 11)):
+            raise ValueError(f"{image} must contain exactly run numbers 1 through 10; found {sorted(seen[image])}")
     return data
 
 def main():
@@ -60,11 +61,15 @@ def main():
     for key, label in METRICS.items():
         b = data["baseline"][key]
         h = data["hardened"][key]
-        bm, hm = sum(b) / 10, sum(h) / 10
-        bs, hs = __import__("statistics").stdev(b), __import__("statistics").stdev(h)
+        bm, hm = statistics.mean(b), statistics.mean(h)
+        bs, hs = statistics.stdev(b), statistics.stdev(h)
         test = stats.ttest_ind(h, b, equal_var=False)
-        se = math.sqrt(bs * bs / 10 + hs * hs / 10)
-        df = test.df
+        se2 = bs * bs / len(b) + hs * hs / len(h)
+        df = se2 * se2 / (
+            (bs * bs / len(b)) ** 2 / (len(b) - 1)
+            + (hs * hs / len(h)) ** 2 / (len(h) - 1)
+        )
+        se = math.sqrt(se2)
         q = stats.t.ppf(0.975, df)
         diff = hm - bm
         lo, hi = diff - q * se, diff + q * se
