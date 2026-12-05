@@ -21,3 +21,7 @@ The analyzer writes `elf_security_report_v2.csv` in the current working director
 - `FORTIFY`: detected through a defined list of `_chk`-family symbols.
 
 These are static indicators, not formal proof of per-function protection. Symbol stripping and static linking can affect detection. Compare selected results with an independent tool such as checksec and inspect exceptions manually.
+
+## License
+
+The analyzer is distributed under the MIT License in the repository-root `LICENSE` file.
