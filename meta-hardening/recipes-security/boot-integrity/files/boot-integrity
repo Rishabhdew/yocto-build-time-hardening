@@ -4,10 +4,11 @@ echo "======================================"
 echo " Running Boot-Time Integrity Check"
 echo "======================================"
 
-if command -v integrity-check >/dev/null 2>&1; then
-    integrity-check
-else
+if ! command -v integrity-check >/dev/null 2>&1; then
     echo "[ERROR] integrity-check not found!"
+    exit 127
 fi
 
-exit 0
+integrity-check
+status=$?
+exit "$status"
