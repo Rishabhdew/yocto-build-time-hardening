@@ -19,7 +19,7 @@ EXTRA_USERS_PARAMS:pn-core-image-minimal-hardened = "usermod -p '<SHA-512-CRYPT-
 
 Replace the placeholder with the generated hash. Never commit `build/conf/local.conf`, the generated hash, or the corresponding plaintext password. Protect the VM and rotate any lab password whose hash was previously embedded in a shared source archive.
 
-The layer's `login.defs` sets `SHA_CRYPT_MIN_ROUNDS` and `SHA_CRYPT_MAX_ROUNDS` to 100000. These values configure the default rounds for applicable Shadow password-generation paths; the root hash supplied above explicitly encodes 100000 rounds. Confirm the actual root hash prefix inside the built image rather than assuming a configuration file changed an existing password hash.
+The layer's `login.defs` sets `SHA_CRYPT_MIN_ROUNDS` and `SHA_CRYPT_MAX_ROUNDS` to 100000. These values configure the default rounds for applicable Shadow password-generation paths; the root hash supplied above explicitly encodes 100000 rounds. The hardened image recipe also updates the existing root entry in `/etc/shadow` to minimum age 1 day, maximum age 90 days, and warning age 7 days, rather than relying only on `login.defs` defaults. Confirm the values with `chage -l root` and confirm the actual root hash prefix inside the built image.
 
 The 100000-round setting increases password-verification CPU cost relative to the 5000-round default. Measure console-login delay on the target and record it if relevant to the evaluation.
 
