@@ -17,7 +17,7 @@ The repository is publicly accessible at [github.com/Rishabhdew/yocto-build-time
 
 ## Target environment
 
-The project targets Yocto Project Scarthgap and QEMU ARM64 (qemuarm64). The paper describes the experimental environment and results, including QEMU 8.2.2, Cortex-A57, four vCPUs, and 256 MiB guest memory for the performance runs.
+The project targets Yocto Project Scarthgap and QEMU ARM64 (`qemuarm64`). The paper describes the experimental environment and results, including QEMU 8.2.2, Cortex-A57, four vCPUs, and 256 MiB guest memory for the performance runs.
 
 ## Build outline
 
@@ -26,7 +26,7 @@ The project targets Yocto Project Scarthgap and QEMU ARM64 (qemuarm64). The pape
    ```bash
    bitbake-layers add-layer /path/to/yocto-build-time-hardening/meta-hardening
    ```
-3. Supply a newly generated root password hash through the local, untracked build configuration. Never commit `conf/local.conf` or a password hash.
+3. Generate a fresh SHA-512crypt hash with the rounds value required by the project; supply it only through the local, untracked build configuration. Never commit `conf/local.conf` or the hash.
 4. Build:
    ```bash
    bitbake core-image-minimal-hardened
@@ -53,13 +53,9 @@ The analyzer requires Python 3, `file`, and GNU binutils (`readelf`, `objdump`).
 - The integrity checker stores its reference database on the same root filesystem as monitored files. It is a lightweight change-detection mechanism, not authenticated verified boot.
 - Whole-image SUID counts must be distinguished from the seven Shadow utilities whose SUID bits are removed. The measured whole-image count rose from 3 to 6 because additional authentication functionality was present.
 
-## Credentials and repository hygiene
-
-The supplied staging archive contained a lab root-password hash in the image recipe. That hash has been removed from the cleaned source package. Generate a replacement for local testing and keep it only in untracked local build configuration. Rotate any lab password that corresponded to the previously shared hash.
-
 ## Licensing
 
-The Yocto layer includes `meta-hardening/COPYING.MIT`. The analyzer's license was not explicitly selected in the supplied source; a license should be chosen and added before a public release.
+The repository and ELF analyzer are released under the MIT License. The Yocto layer also includes `meta-hardening/COPYING.MIT`. Check the license notices of any third-party material before redistributing it.
 
 ## Reproducibility
 
